@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOVA One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* unslop: the premium hero, all six steps. Keep the structure, swap the content.
+     Values marked "brand" change per site; port the rest as it is (plain CSS, Tailwind, a component). */
+  :root {
+    --stage: #0b0c0e;                 /* brand: the brand's colour (a deep version), else near-black */
+    --ink: #f3f4f6;
+    --muted: rgb(243 244 246 / .55);
+    --face: "Inter Tight", "Helvetica Neue", Arial, sans-serif;   /* brand: ONE bold typeface, whole page */
+    --metal: linear-gradient(180deg, #ffffff 0%, #dfe2e7 36%, #8e949d 60%, #eceef2 100%); /* brand: var(--ink) for non-metal products */
+    --pad: clamp(20px, 3.2vw, 48px);
+    --beat: 6s;                       /* one rhythm for the float and its shadow */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--stage); color: var(--ink); font-family: var(--face); -webkit-font-smoothing: antialiased; }
+
+  .bar { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: var(--pad); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .bar a { color: var(--muted); text-decoration: none; }
+  .bar .logo { color: var(--ink); font-weight: 800; }
+  .bar nav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
+
+  .hero { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; }
+
+  /* 3. Studio light: one neutral key light from above. Never a coloured glow. */
+  .hero::before { content: ""; position: absolute; z-index: 0; left: 15%; right: 15%; top: -20%; height: 95%; pointer-events: none;
+    background: radial-gradient(50% 60% at 50% 0%, rgb(255 255 255 / .14), rgb(255 255 255 / .04) 55%, transparent 75%); }
+
+  /* 1. Monumental type: one bold face, edge to edge. fit() below sets the exact size. */
+  .hero-title { position: absolute; z-index: 1; left: 0; right: 0; top: 19%; margin: 0; text-align: center; white-space: nowrap;
+    font-weight: 800; font-size: clamp(4rem, 17vw, 16rem); line-height: .84; letter-spacing: -.045em; text-transform: uppercase;
+    /* 6. A metallic face, and a light sweep that crosses it every few seconds */
+    background-image: linear-gradient(100deg, transparent 44%, rgb(255 255 255 / .9) 50%, transparent 56%), var(--metal);
+    background-size: 300% 100%, 100% 100%; background-position: 100% 0, 0 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sweep 8s ease-in-out 1.5s infinite; }
+
+  /* 2. The product floats dead centre, in front of the type: type z-index 1, cutout z-index 2.
+     place() below sets its top so the product's top edge crosses the middle of the letters.
+     --cutout-top: the share of the image above the product's top edge (0 for a tightly cropped cutout). */
+  .stage { position: absolute; z-index: 2; left: 50%; top: 30%; transform: translateX(-50%); width: min(40vw, 520px); --cutout-top: .23; }
+  /* 3. A little light pooled on the floor, so the grounded shadow has something to sit on */
+  .stage::before { content: ""; position: absolute; z-index: 0; left: -10%; right: -10%; bottom: -2%; height: 22%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / .07), transparent); }
+  .hero-cutout { display: block; width: 100%; height: auto; position: relative; z-index: 2;
+    filter: drop-shadow(0 28px 26px rgb(0 0 0 / .55));   /* 3. shading that agrees with the light above */
+    animation: float var(--beat) ease-in-out infinite; }
+  /* 3. Grounded shadow: dark, flat, right under the product */
+  .ground { position: absolute; z-index: 1; left: 20%; right: 20%; bottom: 5%; height: 6%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / .8), transparent); filter: blur(5px);
+    animation: ground var(--beat) ease-in-out infinite; }
+
+  /* 4. Swiss grid: true specs pinned to the corners, the rest left empty */
+  .spec { position: absolute; z-index: 3; bottom: var(--pad); margin: 0; display: grid; gap: 14px; font-size: 13px; line-height: 1.35; }
+  .spec--left { left: var(--pad); }
+  .spec--right { right: var(--pad); text-align: right; }
+  .spec dt { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .spec dd { margin: 3px 0 0; }
+
+  /* 5. One liquid glass dock. The only container and the only action in the hero. */
+  .dock { position: absolute; z-index: 4; left: 50%; bottom: var(--pad); transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 16px; border-radius: 999px;
+    background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 18px 40px rgb(0 0 0 / .45);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+  .swatches { display: flex; gap: 8px; }
+  .swatch { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); cursor: pointer; }
+  .swatch[aria-pressed="true"] { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+  .price { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .buy { border: 0; border-radius: 999px; padding: 11px 20px; background: var(--ink); color: var(--stage); font: 600 14px/1 var(--face); cursor: pointer; white-space: nowrap; }
+
+  /* 6. One living hero moment: the only motion on the whole page */
+  @keyframes float { 50% { transform: translateY(-12px); } }
+  @keyframes ground { 50% { transform: scaleX(.88); opacity: .65; } }
+  @keyframes sweep { 0% { background-position: 100% 0, 0 0; } 35%, 100% { background-position: 0% 0, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-title, .hero-cutout, .ground { animation: none; } }
+
+  @media (max-width: 640px) {
+    .bar nav a:not(:last-child) { display: none; }
+    .hero-title { top: 27%; }
+    .stage { width: 84vw; }
+    .spec { bottom: calc(var(--pad) + 76px); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/">Kova</a>
+    <nav aria-label="Main"><a href="#specs">Specs</a><a href="#studio">Studio</a><a href="#bag">Bag (0)</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="KOVA One">
+      <h1 class="hero-title">Kova One</h1>
+      <div class="stage">
+        <!-- brand: the real cutout (transparent PNG/WebP/AVIF) -->
+        <img class="hero-cutout" src="placeholder-product.svg" alt="KOVA One headphones in silver titanium" width="1080" height="1080">
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+      <!-- brand: only specs the site states -->
+      <dl class="spec spec--left">
+        <div><dt>Driver</dt><dd>40mm beryllium</dd></div>
+        <div><dt>Weight</dt><dd>248g titanium</dd></div>
+      </dl>
+      <dl class="spec spec--right">
+        <div><dt>Range</dt><dd>5Hz – 40kHz</dd></div>
+        <div><dt>Made in</dt><dd>Zurich, Switzerland</dd></div>
+      </dl>
+      <div class="dock">
+        <div class="swatches" role="group" aria-label="Finish">
+          <button class="swatch" style="background:#d7d9dd" aria-label="Silver" aria-pressed="true"></button>
+          <button class="swatch" style="background:#2a2b2e" aria-label="Graphite" aria-pressed="false"></button>
+        </div>
+        <span class="price">$590</span>
+        <button class="buy">Pre-order</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Fit the name to about 93% of the screen width on one line. On a phone a long name may
+    //    break into lines, each about as wide as the screen.
+    const title = document.querySelector('.hero-title');
+    function fit() {
+      const phone = innerWidth <= 640;
+      const target = innerWidth * (phone ? 0.9 : 0.93);
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      title.style.whiteSpace = 'nowrap';
+      title.style.fontSize = '100px';
+      let size = (100 * target) / range.getBoundingClientRect().width;
+      const words = title.textContent.trim().split(/\s+/);
+      if (phone && size < 64 && words.length > 1) {
+        title.style.whiteSpace = 'normal';
+        const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
+        size = (size * title.textContent.trim().length) / longest.length;
+      }
+      title.style.fontSize = size + 'px';
+      const widest = Math.max(...[...range.getClientRects()].map((r) => r.width));
+      if (widest > target) title.style.fontSize = (size * target) / widest + 'px';
+    }
+    // 2. Put the product's top edge across the middle of the letters, whatever the name and screen.
+    const stage = document.querySelector('.stage');
+    function place() {
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const letters = range.getBoundingClientRect();
+      const hero = title.parentElement.getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(stage).getPropertyValue('--cutout-top')) || 0;
+      stage.style.top = letters.top + letters.height / 2 - hero.top - inset * stage.offsetHeight + 'px';
+    }
+    const layout = () => { fit(); place(); };
+    layout();
+    document.fonts.ready.then(layout);
+    document.querySelector('.hero-cutout').addEventListener('load', layout);
+    addEventListener('resize', layout);
+  </script>
+</body>
+</html>

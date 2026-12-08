@@ -18,6 +18,10 @@ My own skills for Claude Code. Put a folder in `~/.claude/skills/` to install it
 - **handoff/**: `/handoff` adds what the session did to the project's `CLAUDE.md`, keeping only
   the end state future sessions need (what exists, how to use it, don'ts) and never mistakes or
   undone work.
+- **unslop/**: `/unslop` takes a website (folder, HTML file or URL), finds the 20 tells that make it
+  look AI-made (headless-Chrome audit plus a source scan) and removes them, then rebuilds the hero
+  premium in six steps (monumental type, cutout over the headline, studio light, Swiss grid, glass dock,
+  one motion), with before/after screenshots. Design and on-page copy only.
 
 ## License
 
