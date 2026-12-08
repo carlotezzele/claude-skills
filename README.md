@@ -15,6 +15,9 @@ My own skills for Claude Code. Put a folder in `~/.claude/skills/` to install it
 - **homework/**: finds a homework document among the files shared on Google Classroom
   (via Google Drive), checks whether the assignment is complete, and writes the answers
   directly into the student's copy of the Google Doc, in a natural student style (Italian).
+- **handoff/**: `/handoff` adds what the session did to the project's `CLAUDE.md`, keeping only
+  the end state future sessions need (what exists, how to use it, don'ts) and never mistakes or
+  undone work.
 
 ## License
 
