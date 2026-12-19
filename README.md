@@ -18,6 +18,9 @@ My own skills for Claude Code. Put a folder in `~/.claude/skills/` to install it
 - **handoff/**: `/handoff` adds what the session did to the project's `CLAUDE.md`, keeping only
   the end state future sessions need (what exists, how to use it, don'ts) and never mistakes or
   undone work.
+- **emule/**: `/emule` checks and controls the eMule desktop client on Windows (status, queue,
+  transfers, search, add, pause/resume, remove) through its local Web Interface, without exposing
+  passwords or changing network or security settings.
 
 ## License
 
